@@ -1,0 +1,6 @@
+{
+  "name": "Tripzy",
+  "description": "Mobile-first India travel planner (Tripzy) covering routes, place explorer, itineraries, budgets, and travel passport.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

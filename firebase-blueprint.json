@@ -1,0 +1,190 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "User travel passport summary, visited/wishlist states, and language preference.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "displayName": { "type": "string" },
+        "email": { "type": "string" },
+        "visitedStates": { "type": "array" },
+        "wishlistStates": { "type": "array" },
+        "wishlistPlaceIds": { "type": "array" },
+        "preferredLanguage": { "type": "string", "enum": ["EN", "HI", "TE"] },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Set via FieldValue.serverTimestamp()" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Set via FieldValue.serverTimestamp()" }
+      },
+      "required": ["userId", "displayName", "visitedStates", "wishlistStates", "wishlistPlaceIds", "preferredLanguage", "createdAt", "updatedAt"]
+    },
+    "PassportEntry": {
+      "title": "PassportEntry",
+      "description": "A user's logged visit to a destination with personal notes and photo label.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "placeId": { "type": "string" },
+        "placeName": { "type": "string" },
+        "stateCode": { "type": "string" },
+        "visitDate": { "type": "string" },
+        "note": { "type": "string" },
+        "photoLabel": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "placeId", "placeName", "stateCode", "visitDate", "note", "photoLabel", "createdAt", "updatedAt"]
+    },
+    "TripPlan": {
+      "title": "TripPlan",
+      "description": "Saved solo or collaborative group trip plan with itinerary blocks.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string" },
+        "memberUids": { "type": "array" },
+        "memberNames": { "type": "array" },
+        "inviteCode": { "type": "string" },
+        "title": { "type": "string" },
+        "fromCity": { "type": "string" },
+        "toCity": { "type": "string" },
+        "toStateCode": { "type": "string" },
+        "startDate": { "type": "string" },
+        "days": { "type": "integer" },
+        "adults": { "type": "integer" },
+        "kids": { "type": "integer" },
+        "seniors": { "type": "integer" },
+        "budgetInr": { "type": "integer" },
+        "travelMode": { "type": "string" },
+        "routePreference": { "type": "string" },
+        "status": { "type": "string", "enum": ["wishlist", "upcoming", "completed"] },
+        "interests": { "type": "array" },
+        "itineraryBlocks": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "memberUids", "memberNames", "inviteCode", "title", "fromCity", "toCity", "toStateCode", "startDate", "days", "adults", "kids", "seniors", "budgetInr", "travelMode", "routePreference", "status", "interests", "itineraryBlocks", "createdAt", "updatedAt"]
+    },
+    "TripInvite": {
+      "title": "TripInvite",
+      "description": "Invite code lookup mapping an invite code to a collaborative trip ID.",
+      "type": "object",
+      "properties": {
+        "inviteCode": { "type": "string" },
+        "tripId": { "type": "string" },
+        "ownerId": { "type": "string" },
+        "tripTitle": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["inviteCode", "tripId", "ownerId", "tripTitle", "createdAt"]
+    },
+    "PlaceVote": {
+      "title": "PlaceVote",
+      "description": "Group trip member votes for candidate places.",
+      "type": "object",
+      "properties": {
+        "tripId": { "type": "string" },
+        "placeId": { "type": "string" },
+        "placeName": { "type": "string" },
+        "memberUids": { "type": "array" },
+        "upvoterUids": { "type": "array" },
+        "downvoterUids": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["tripId", "placeId", "placeName", "memberUids", "upvoterUids", "downvoterUids", "createdAt", "updatedAt"]
+    },
+    "TripExpense": {
+      "title": "TripExpense",
+      "description": "Shared expense logged inside a group trip for splitting.",
+      "type": "object",
+      "properties": {
+        "tripId": { "type": "string" },
+        "memberUids": { "type": "array" },
+        "paidByUid": { "type": "string" },
+        "paidByName": { "type": "string" },
+        "title": { "type": "string" },
+        "category": { "type": "string" },
+        "amountInr": { "type": "integer" },
+        "splitCount": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["tripId", "memberUids", "paidByUid", "paidByName", "title", "category", "amountInr", "splitCount", "createdAt", "updatedAt"]
+    },
+    "ErrorReport": {
+      "title": "ErrorReport",
+      "description": "User-submitted data accuracy error report for places, routes, or stays.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "targetType": { "type": "string", "enum": ["place", "route", "stay", "other"] },
+        "targetId": { "type": "string" },
+        "targetName": { "type": "string" },
+        "issueType": { "type": "string" },
+        "details": { "type": "string" },
+        "status": { "type": "string", "enum": ["open", "reviewed", "resolved"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "targetType", "targetId", "targetName", "issueType", "details", "status", "createdAt", "updatedAt"]
+    },
+    "CommunityPlace": {
+      "title": "CommunityPlace",
+      "description": "User-added or user-edited unidentified tourist spot (waterfall, dam, beach, temple, etc.).",
+      "type": "object",
+      "properties": {
+        "authorUid": { "type": "string" },
+        "authorName": { "type": "string" },
+        "visibility": { "type": "string", "enum": ["public"] },
+        "name": { "type": "string" },
+        "city": { "type": "string" },
+        "stateCode": { "type": "string" },
+        "category": { "type": "string" },
+        "lat": { "type": "number" },
+        "lng": { "type": "number" },
+        "timings": { "type": "string" },
+        "bestTimeToVisit": { "type": "string" },
+        "howToReach": { "type": "string" },
+        "historySummary": { "type": "string" },
+        "entryFeeInr": { "type": "integer" },
+        "safetyTips": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["authorUid", "authorName", "visibility", "name", "city", "stateCode", "category", "lat", "lng", "timings", "bestTimeToVisit", "howToReach", "historySummary", "entryFeeInr", "safetyTips", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Owner-only user profile and travel passport state."
+    },
+    "/users/{userId}/passport_entries/{entryId}": {
+      "schema": { "$ref": "#/entities/PassportEntry" },
+      "description": "Owner-only passport entries for visited places."
+    },
+    "/trips/{tripId}": {
+      "schema": { "$ref": "#/entities/TripPlan" },
+      "description": "Saved solo and group trip plans scoped to memberUids."
+    },
+    "/trip_invites/{inviteCode}": {
+      "schema": { "$ref": "#/entities/TripInvite" },
+      "description": "Direct point-lookup mapping inviteCode to tripId."
+    },
+    "/trips/{tripId}/place_votes/{placeId}": {
+      "schema": { "$ref": "#/entities/PlaceVote" },
+      "description": "Collaborative place voting per trip."
+    },
+    "/trips/{tripId}/expenses/{expenseId}": {
+      "schema": { "$ref": "#/entities/TripExpense" },
+      "description": "Collaborative expense splitting ledger per trip."
+    },
+    "/error_reports/{reportId}": {
+      "schema": { "$ref": "#/entities/ErrorReport" },
+      "description": "User-submitted data quality error reports."
+    },
+    "/community_places/{placeId}": {
+      "schema": { "$ref": "#/entities/CommunityPlace" },
+      "description": "User-contributed and user-editable tourist spots across India."
+    }
+  }
+}
